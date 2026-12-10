@@ -1,6 +1,8 @@
 'use strict';
 /* Reference data. All people, companies and balances are fictional demo data. */
 const TODAY = '2026-12-10';
+const DATA_VER = 12; // bump on every release: old saved demo data is replaced automatically
+const BUILD = 'v12 · Dec 10, 2026';
 const CUR = { US: '$', UK: '£' };
 const COMPANY = 'Brightline Inc.';
 const TILE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'; // Esri tiles, no key; works from file://

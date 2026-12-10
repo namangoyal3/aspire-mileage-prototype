@@ -62,6 +62,6 @@ render = function (top) {
   if (U.tour != null || U.intro) document.querySelectorAll('.guide:not(.jpanel)').forEach(g => { g.style.display = 'none'; });
 };
 const _protoBar2 = protoBar;
-protoBar = function () { return _protoBar2().replace('<span class="tag">Prototype · demo data</span>', '<span class="tag">Prototype · demo data</span><button class="pbtn" style="background:var(--green);border-color:var(--green)" data-a="tourStart">▶ Guided tour</button>'); };
+protoBar = function () { return _protoBar2().replace('<div class="personas">', '<button class="pbtn" style="background:var(--green);border-color:var(--green)" data-a="tourStart">▶ Guided tour</button><div class="personas">'); };
 U.intro = !localStorage.getItem('am-intro');
 render(true);

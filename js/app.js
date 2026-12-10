@@ -2,7 +2,7 @@
 /* State seeding, render loop, journeys and actions. */
 const KEY = 'aspire-mileage-v2';
 function seed() {
-  S = { users: JSON.parse(JSON.stringify(USERS0)), rates: RATES0.map(r => ({ ...r })), seq: 1000, claims: [], trips: [], plans: [], batches: [], audit: [], places: [], discarded: [], done: {}, ytdBase: { u2: 9600 },
+  S = { ver: DATA_VER, users: JSON.parse(JSON.stringify(USERS0)), rates: RATES0.map(r => ({ ...r })), seq: 1000, claims: [], trips: [], plans: [], batches: [], audit: [], places: [], discarded: [], done: {}, ytdBase: { u2: 9600 },
     policy: { commute: true, gpsOrMapOnly: false, deleteRaw: true, windowMonths: 3, fallback: ['manager'], review: [
       { id: 'r1', on: true, name: 'High-risk mileage', cond: { band: 'High' }, then: ['manager', 'finance'] },
       { id: 'r2', on: true, name: 'Trusted GPS trips', cond: { tier: 'A', band: 'Low', maxAmount: 150 }, then: 'auto' },
@@ -91,7 +91,7 @@ function setPersona(id) {
 }
 function protoBar() {
   const n = JALL.filter(j => S.done[j[0]]).length;
-  return `<span class="brand">Aspire · Mileage claims</span><span class="tag">Prototype · demo data</span><div class="personas">${PERSONAS.map(([id, l]) => `<button class="pchip ${U.persona === id ? 'on' : ''}" data-a="persona" data-id="${id}">${esc(S.users[id].first)} <i>${l}</i></button>`).join('')}</div>
+  return `<span class="brand">Aspire · Mileage claims</span><span class="tag">Prototype · demo data · ${BUILD}</span><div class="personas">${PERSONAS.map(([id, l]) => `<button class="pchip ${U.persona === id ? 'on' : ''}" data-a="persona" data-id="${id}">${esc(S.users[id].first)} <i>${l}</i></button>`).join('')}</div>
     ${me().role !== 'employee' ? `<button class="pbtn" data-a="toggleJ">User journeys ${n}/${JALL.length}</button>` : ''}<button class="pbtn" data-a="reset">Reset demo</button>`;
 }
 function render(top) {
@@ -267,7 +267,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (U.draw
 /* Boot */
 (function boot() {
   try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
-  if (!S || !S.users) seed();
+  if (!S || !S.users || S.ver !== DATA_VER) seed();
   (S.places || []).forEach(p => { PL[p.id] = p; });
   setPersona('u1');
   // Warm the route cache so first maps and distances are real road distances.

@@ -29,7 +29,7 @@ const TOUR = [
     go: () => { S.batches.filter(b => b.status === 'Pending approval').forEach(b => approveBatch(b, 'u5')); save(); setPersona('u1'); U.g.ctab = 'paid'; go('claims'); } },
 ];
 Object.assign(A, {
-  tourStart: () => { U.tour = 0; localStorage.setItem('am-intro', '1'); runTour(); },
+  tourStart: () => { U.intro = false; U.exOpen = false; U.glOpen = false; U.jOpen = false; U.tour = 0; localStorage.setItem('am-intro', '1'); runTour(); },
   tourNext: () => { if (U.tour < TOUR.length - 1) { U.tour++; runTour(); } },
   tourBack: () => { if (U.tour > 0) { const to = U.tour - 1; U.tour = 0; replayTo(to); } },
   tourEnd: () => { const was = U.tour != null; U.tour = null; U.intro = false; localStorage.setItem('am-intro', '1'); if (was) { A.reset(); toast('Tour finished. Demo data is fresh, so you can try every step yourself.'); } else render(); },

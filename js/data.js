@@ -1,8 +1,8 @@
 'use strict';
 /* Reference data. All people, companies and balances are fictional demo data. */
 const TODAY = '2026-12-10';
-const DATA_VER = 12; // bump on every release: old saved demo data is replaced automatically
-const BUILD = 'v13 · Dec 10, 2026';
+const DATA_VER = 14; // bump on every release: old saved demo data is replaced automatically
+const BUILD = 'v14 · Dec 10, 2026';
 const CUR = { US: '$', UK: '£' };
 const COMPANY = 'Brightline Inc.';
 const TILE = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'; // Esri tiles, no key; works from file://
@@ -30,8 +30,8 @@ const PL = {};
 ].forEach(([id, name, short, c, lat, lng, type]) => { PL[id] = { id, name, short, c, lat, lng, type }; });
 
 const USERS0 = {
-  u1: { id: 'u1', name: 'Maya Chen', first: 'Maya', title: 'Account Executive', role: 'employee', c: 'US', home: 'h-maya', office: 'o-sf', mgr: 'u3', device: 'company', vehicle: 'car', bank: 'Chase ••2231', setup: true, consent: true, color: '#7F56D9' },
-  u2: { id: 'u2', name: 'Tom Reed', first: 'Tom', title: 'Customer Success Lead', role: 'employee', c: 'UK', home: 'h-tom', office: 'o-ldn', mgr: 'u3', device: 'personal', vehicle: 'car', bank: 'Barclays ••7712', setup: true, consent: true, color: '#E04F16' },
+  u1: { id: 'u1', name: 'Maya Chen', first: 'Maya', title: 'Account Executive', role: 'employee', c: 'US', home: 'h-maya', office: 'o-sf', mgr: 'u3', device: 'company', vehicle: 'car', bank: 'Chase ••2231', setup: true, consent: true, osLoc: 'while', calendar: true, color: '#7F56D9' },
+  u2: { id: 'u2', name: 'Tom Reed', first: 'Tom', title: 'Customer Success Lead', role: 'employee', c: 'UK', home: 'h-tom', office: 'o-ldn', mgr: 'u3', device: 'personal', vehicle: 'car', bank: 'Barclays ••7712', setup: true, consent: true, osLoc: 'while', calendar: true, color: '#E04F16' },
   u6: { id: 'u6', name: 'Leo Park', first: 'Leo', title: 'Sales Associate (new)', role: 'employee', c: 'US', home: 'h-leo', office: 'o-sf', mgr: 'u3', device: 'personal', vehicle: 'car', bank: null, setup: false, consent: false, color: '#0E9384' },
   u3: { id: 'u3', name: 'Priya Shah', first: 'Priya', title: 'Head of Sales', role: 'manager', c: 'US', color: '#DD2590' },
   u4: { id: 'u4', name: 'Sam Ortiz', first: 'Sam', title: 'Finance team', role: 'finance', c: 'US', color: '#175CD3' },

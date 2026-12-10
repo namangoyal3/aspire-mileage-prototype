@@ -116,9 +116,17 @@ Object.assign(A, {
   gset: d => { U.g[d.k] = d.v; if (d.rr) render(); else render(); },
   fset: d => { U.form[d.k] = d.v; render(); },
   closeSheet: () => { U.sheet = null; render(); },
-  startRecord: () => { const u = me(); if (U.rec) return go('recording'); U.g.recFrom = null; U.g.recTo = null; go('rec'); if (!u.consent) { U.sheet = { type: 'consent' }; render(); } },
+  startRecord: () => { const u = me(); if (U.rec) return go('recording'); U.g.recFrom = null; U.g.recTo = null; go('rec'); if (!u.consent) { U.sheet = { type: 'consent' }; render(); } else if (!u.osLoc || u.osLoc === 'deny' || u.osLoc === 'once') { U.sheet = { type: 'os', next: 'rec' }; render(); } },
   recordPlan: d => { const p = S.plans.find(x => x.id === d.id); A.startRecord(); U.g.recFrom = p.from; U.g.recTo = p.to; U.g.recPlan = p.id; render(); },
-  consent: d => { const u = me(); u.consent = d.v === '1'; save(); U.sheet = null; if (!u.consent) { toast('No problem. Add trips from the map instead.'); A.newClaim(); } else render(); },
+  consent: d => { const u = me(); u.consent = d.v === '1'; save(); U.sheet = null; if (!u.consent) { toast('No problem. Add trips from the map instead.'); A.newClaim(); } else if (!u.osLoc || u.osLoc === 'deny') { U.sheet = { type: 'os', next: 'rec' }; render(); } else render(); },
+  osAnswer: d => {
+    const u = me(), next = U.sheet && U.sheet.next; u.osLoc = d.v; if (d.v === 'deny') u.consent = false; save(); U.sheet = null;
+    if (next === 'onb') { U.g.onb = 4; render(true); if (d.v === 'deny') toast('Location is off. You can still add trips from the map, or turn it on later in phone Settings.'); return; }
+    if (d.v === 'deny') { toast('Location is blocked, so recording can’t start. Add the trip from the map instead.'); A.newClaim(); return; }
+    render(); toast(d.v === 'once' ? 'Allowed for this trip. Your phone will ask again next time.' : 'Location allowed while you use Aspire.');
+  },
+  onbLoc: d => { const u = me(); if (d.v === '1') { u.consent = true; U.sheet = { type: 'os', next: 'onb' }; render(); } else { u.consent = false; U.g.onb = 4; render(true); } },
+  toggleCal: () => { const u = me(); u.calendar = !u.calendar; save(); render(); toast(u.calendar ? 'Calendar connected' : 'Calendar disconnected. Aspire no longer reads it.'); },
   recStart: async () => {
     const u = me(), g = U.g; if (g.recFrom === g.recTo) return toast('Pick a different destination for the simulated drive.');
     const ids = [g.recFrom, g.recTo], r = await ensureRoute(ids);
@@ -169,7 +177,7 @@ Object.assign(A, {
     S.plans.unshift({ id: 'TP-' + (++S.seq), user: u.id, date: p.date, from: p.from, to: p.to, roundTrip: p.roundTrip, purpose: p.purpose.trim(), status: 'Pending', estMiles: r.miles, estAmount: r2(r.miles * rate.rate), used: null });
     log(null, u.id, `Requested trip plan ${short(p.from)} → ${short(p.to)} for ${fd(p.date)}`); U.g.plan = null; save(); markDone('E5'); go('plans'); toast(`Sent to ${uName(u.mgr)} for approval`);
   },
-  toggleConsent: () => { const u = me(); u.consent = !u.consent; save(); render(); },
+  toggleConsent: () => { const u = me(); u.consent = !u.consent; save(); if (u.consent && (!u.osLoc || u.osLoc === 'deny')) { U.sheet = { type: 'os' }; } render(); },
   onbNext: () => {
     const st = U.g.onb || 0, b = U.g.bank;
     if (st === 1) { const er = []; if (!b.holder.trim()) er.push('Enter the name on the account.'); if (!/^\d{9}$/.test(b.routing)) er.push('The bank number should be exactly 9 digits.'); if (!/^\d{4,17}$/.test(b.acct)) er.push('The account number should be 4 to 17 digits, numbers only.');
@@ -177,7 +185,7 @@ Object.assign(A, {
     U.g.onb = st + 1; render(true);
   },
   onbBack: () => { U.g.onb = Math.max(0, (U.g.onb || 0) - 1); render(true); },
-  onbDone: d => { const u = me(); u.setup = true; u.consent = d.v === '1'; u.bank = 'Bank ••' + U.g.bank.acct.slice(-4); log(null, u.id, 'Completed mileage setup'); save(); markDone('E1'); U.g = {}; go('home'); toast('You’re set up. Record your first trip.'); },
+  onbDone: d => { const u = me(); u.setup = true; u.calendar = d.v === '1'; u.bank = 'Bank ••' + U.g.bank.acct.slice(-4); log(null, u.id, 'Completed mileage setup'); save(); markDone('E1'); U.g = {}; go('home'); toast('You’re set up. Record your first trip.'); },
 });
 function formFromClaim(c, extra) {
   return { ...defaultForm(S.users[c.user]), mode: c.mode, date: c.date, time: c.time, end: c.end, from: c.from, to: c.to, stops: [...c.stops], roundTrip: c.roundTrip, manualMiles: c.mode === 'manual' ? String(r1(c.miles / (c.roundTrip ? 2 : 1))) : '', manualReason: c.manualReason, manualNote: c.manualNote,

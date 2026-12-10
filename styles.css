@@ -169,3 +169,7 @@ h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
 .ex-outs{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:10px}.ex-out{border:1px solid var(--line);border-radius:12px;padding:10px}.ex-out.alert-out{border-color:#FDA29B;background:var(--red-50)}
 .ex-mgr{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--purple-50);color:#3E1C96}
 .ex-src{margin-top:18px;padding:14px;border-radius:14px;background:var(--bg)}.ex-srcs{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;font-size:13px;color:var(--ink-2)}.ex-srcs span{display:inline-flex;gap:6px;align-items:center}
+/* imitation phone permission dialog */
+.ios-alert{width:270px;background:rgba(242,242,247,.97);border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:up .18s ease-out}
+.ios-body{padding:18px 16px 14px;font-size:14px}.ios-map{margin:12px auto 0;width:100%;height:70px;border-radius:8px;background:linear-gradient(135deg,#D9E7F5,#EEF3F8);display:flex;align-items:center;justify-content:center;color:#0A84FF}
+.ios-btn{display:block;width:100%;padding:11px;border-top:1px solid rgba(60,60,67,.2);color:#0A84FF;font-size:16px}.ios-btn.b{font-weight:600}.ios-btn:hover{background:rgba(0,0,0,.04)}

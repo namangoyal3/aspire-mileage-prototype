@@ -42,7 +42,11 @@ EMP.add = u => {
       <div class="fld"><label>Budget</label><select class="inp" data-f="budget">${opt('', 'No budget', f.budget)}${BUDGETS.map(b => opt(b, b, f.budget)).join('')}</select></div>
       <div class="fld"><label>Trip plan</label><select class="inp" data-f="planId" data-rr="1">${opt('', plans.length ? 'Not linked' : 'No approved plans', f.planId)}${plans.map(p => opt(p.id, `${fd(p.date)} · ${short(p.from)} → ${short(p.to)}`, f.planId)).join('')}</select></div>
     </div>
-    <div id="preview">${previewHtml(u)}</div><div id="formErr"></div>
+    <div id="preview">${previewHtml(u)}</div>
+    <div class="card col" style="gap:6px"><div class="row b sm">${ic(I.lock, 15)} Who will see this trip</div>
+      <div class="sm"><b>${esc(uName(u.mgr))}</b> (your manager)${S.users.u4 ? ', <b>Finance</b>' : ''} and your company’s admins will see: ${f.mode === 'gps' ? 'the recorded route on a map' : 'the start, stops and end'}, the distance, ${f.mode === 'gps' ? 'start and end times, ' : ''}the date and your purpose.</div>
+      <div class="xs muted">Not shared: any other trip, or your location before Start and after Stop.${f.mode === 'gps' && S.policy.deleteRaw ? ' Detailed GPS points are deleted after approval.' : ''}</div></div>
+    <div id="formErr"></div>
   </div><div class="sticky-foot"><button class="btn g block lg" data-a="submitForm">${f.editOf ? 'Save changes' : 'Submit claim'}</button></div>`;
 };
 function calSuggest(u) {
@@ -188,7 +192,8 @@ EMP.profile = u => `${mhead('Profile', '')}<div class="mb">
     <div class="li"><div class="li-ic">${ic(I.bank)}</div><div class="f1"><div class="b">Payout account</div><div class="sm muted">${esc(u.bank || 'Not set')}</div></div></div>
     <div class="li"><div class="li-ic">${ic(I.car)}</div><div class="f1"><div class="b">Vehicle</div><div class="sm muted">${VEH[u.vehicle]}</div></div>${u.c === 'UK' ? `<select class="inp" style="width:auto" data-a2="vehicle">${Object.entries(VEH).map(([k, v]) => opt(k, v, u.vehicle)).join('')}</select>` : ''}</div>
     <div class="li"><div class="li-ic">${ic(I.home)}</div><div class="f1"><div class="b">Home address</div><div class="sm muted">${esc(PL[u.home].name)} · commute ${commuteOneWay(u)} mi each way</div></div></div>
-    <div class="li"><div class="li-ic">${ic(I.gps)}</div><div class="f1"><div class="b">Location while recording</div><div class="sm muted">${u.consent ? 'Allowed, only between Start and Stop' : 'Off: you can still add trips from the map'}</div></div>${tgl(u.consent, 'toggleConsent')}</div>
+    <div class="li"><div class="li-ic">${ic(I.gps)}</div><div class="f1"><div class="b">Location while recording</div><div class="sm muted">${u.consent ? 'Allowed, only between Start and Stop' + (u.osLoc === 'once' ? ' · phone asks every time' : u.osLoc === 'deny' ? ' · blocked in phone settings' : '') : 'Off: you can still add trips from the map'}</div></div>${tgl(u.consent, 'toggleConsent')}</div>
+    <div class="li"><div class="li-ic">${ic(I.cal)}</div><div class="f1"><div class="b">Work calendar</div><div class="sm muted">${u.calendar ? 'Connected: meeting time and place only' : 'Not connected: you classify trips yourself'}</div></div>${tgl(!!u.calendar, 'toggleCal')}</div>
     <div class="li"><div class="li-ic">${ic(I.shield)}</div><div class="f1"><div class="b">Device</div><div class="sm muted">${u.device === 'company' ? 'Company iPhone (enrolled)' : 'Personal phone'}</div></div></div>
   </div>
   <div class="alert info">${ic(I.lock, 16)}<span>Your company sees route and distance for trips you submit. Raw GPS points are deleted after approval${S.policy.deleteRaw ? '' : ' (turned off by your admin)'}.</span></div></div>`;
@@ -196,7 +201,7 @@ EMP.profile = u => `${mhead('Profile', '')}<div class="mb">
 /* First-time setup (new joiner) */
 EMP.onb = u => {
   const st = U.g.onb || 0, b = U.g.bank || (U.g.bank = { holder: u.name, routing: '', acct: '' });
-  const dots = `<div class="row" style="justify-content:center;gap:6px">${[0, 1, 2, 3].map(i => `<span style="width:${i === st ? 18 : 6}px;height:6px;border-radius:9px;background:${i <= st ? 'var(--green)' : '#D0D5DD'}"></span>`).join('')}</div>`;
+  const dots = `<div class="row" style="justify-content:center;gap:6px">${[0, 1, 2, 3, 4].map(i => `<span style="width:${i === st ? 18 : 6}px;height:6px;border-radius:9px;background:${i <= st ? 'var(--green)' : '#D0D5DD'}"></span>`).join('')}</div>`;
   const pages = [
     `<div class="big-ic" style="background:var(--green-50);color:var(--green);width:84px;height:84px">${ic(I.car, 40)}</div><h2 style="text-align:center;font-size:22px">Get paid for business driving</h2>
      <div class="col g12">${[[I.gps, 'Record a trip or pick it on the map', 'No odometer maths.'], [I.receipt, 'We apply the right rate', 'The official government rate per mile, US or UK.'], [I.wallet, 'Paid to your bank', 'Usually within 3 working days of approval.']].map(([i, t, d]) => `<div class="card row g12"><div class="li-ic">${ic(i)}</div><div><div class="b">${t}</div><div class="sm muted">${d}</div></div></div>`).join('')}</div>`,
@@ -213,9 +218,15 @@ EMP.onb = u => {
      <div class="fld"><label>Usual office</label><input class="inp" value="${esc(PL[u.office].name)}" readonly></div>
      <div class="alert info">${ic(I.info, 16)}<span>Commute: ${commuteOneWay(u)} mi each way. Trips from home have this deducted.</span></div></div>`,
     `<div class="big-ic" style="background:var(--green-50);color:var(--green);width:84px;height:84px">${ic(I.shield, 40)}</div><h2 style="text-align:center;font-size:20px">Location only while you record</h2>
-     <div class="card col g12 sm"><div>• GPS runs only between Start and Stop.</div><div>• Trips you mark Personal are deleted.</div><div>• Raw GPS points are deleted after approval.</div></div>`,
+     <div class="card col g12 sm"><div>• GPS runs only between Start and Stop.</div><div>• Trips you mark Personal are deleted.</div><div>• Raw GPS points are deleted after approval.</div></div>
+     <div class="hint" style="text-align:center">Next, your phone will ask for permission. Choose “Allow While Using App”.</div>`,
+    `<div class="big-ic" style="background:var(--blue-50);color:var(--blue);width:84px;height:84px">${ic(I.cal, 40)}</div><h2 style="text-align:center;font-size:20px">Connect your work calendar?</h2>
+     <div class="sm muted" style="text-align:center">It helps the app tell business trips from personal ones, so you tap less.</div>
+     <div class="card col g12 sm"><div class="b">What Aspire reads</div><div>• Only the time and place of meetings on days you drove</div><div class="b mt8">What it never reads</div><div>• Meeting notes, attendees or emails</div><div>• Your personal calendars</div></div>
+     <div class="hint" style="text-align:center">You can disconnect it any time in Profile.</div>`,
   ];
-  const btn = st === 3 ? `<button class="btn g block lg" data-a="onbDone" data-v="1">Allow while recording</button><button class="btn o block mt8" data-a="onbDone" data-v="0">Not now</button>`
+  const btn = st === 3 ? `<button class="btn g block lg" data-a="onbLoc" data-v="1">Allow while recording</button><button class="btn o block mt8" data-a="onbLoc" data-v="0">Not now</button>`
+    : st === 4 ? `<button class="btn g block lg" data-a="onbDone" data-v="1">Connect work calendar</button><button class="btn o block mt8" data-a="onbDone" data-v="0">Skip for now</button>`
     : `<button class="btn g block lg" data-a="onbNext">${st === 0 ? 'Set up · 2 minutes' : 'Continue'}</button>`;
   return `<div class="mh plain">${st ? `<button class="ib" data-a="onbBack">${ic(I.back)}</button>` : ''}<h1></h1></div><div class="mb" style="min-height:640px;display:flex;flex-direction:column">${dots}<div class="col g16 mt16">${pages[st]}</div><div id="onbErr"></div><div style="margin-top:auto">${btn}</div></div>`;
 };

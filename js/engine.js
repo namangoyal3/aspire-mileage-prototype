@@ -78,7 +78,7 @@ function calc(f, u, excludeId) {
   }
   return { ids, route, claimed, deduction, payable, rate, lines, amount: r2(amount) };
 }
-const calMatch = (u, f, ids) => S.cal.find(e => e.user === u.id && e.date === f.date && ids.includes(e.place));
+const calMatch = (u, f, ids) => u.calendar && S.cal.find(e => e.user === u.id && e.date === f.date && ids.includes(e.place));
 const fuelTx = (u, date) => S.card.find(x => x.user === u.id && x.date === date && x.cat === 'Fuel');
 const lateCutoff = () => addMonths(TODAY, -S.policy.windowMonths);
 /* Places within 0.5 mi of home or office count as home or office, so starting a block away doesn't dodge the commute rule. */

@@ -89,6 +89,7 @@ function sheetHtml(u) {
       <button class="btn g block lg mt16" data-a="classifySave" data-id="${t.id}">Mark as ready</button>
       <button class="btn o block mt8" data-a="draftEdit" data-id="${t.id}">Review all details</button>`;
   }
+  if (sh.type === 'os') return osPrompt(sh);
   return `<div class="sheet-bg" data-a="closeSheet"><div class="sheet" data-stop="1"><div class="grab"></div>${body}</div></div>`;
 }
 
@@ -155,4 +156,15 @@ function suggestBox(t, u) {
   return `<div class="alert ${cls}" style="padding:8px 10px;flex-direction:column;gap:4px"><b class="sm">${txt}</b>
     <span class="xs">${sg.reasons.filter(r => sg.label === 'Personal' ? r.p < 0 : r.p > 0).slice(0, 3).map(r => '• ' + esc(r.t)).join('<br>') || '• No calendar meeting or client address found'}</span>
     ${t.speedFlag ? `<span class="xs red">• GPS looks unrealistic: ${esc(t.speedFlag)}</span>` : ''}</div>`;
+}
+
+/* Imitation of the phone's own permission dialog (iOS style). A real app triggers it right after Aspire's explanation. */
+function osPrompt(sh) {
+  return `<div class="sheet-bg" style="align-items:center;justify-content:center" data-stop="1"><div class="ios-alert" data-stop="1">
+    <div class="ios-body"><div class="xs muted" style="margin-bottom:6px">Your phone asks</div><div class="b">Allow “Aspire” to use your location?</div>
+    <div class="sm" style="margin-top:6px">Aspire records your route only while a trip is running, so your mileage claims are measured, not typed.</div>
+    <div class="ios-map">${ic(I.pin, 22)}</div></div>
+    <button class="ios-btn" data-a="osAnswer" data-v="once">Allow Once</button>
+    <button class="ios-btn b" data-a="osAnswer" data-v="while">Allow While Using App</button>
+    <button class="ios-btn" data-a="osAnswer" data-v="deny">Don’t Allow</button></div></div>`;
 }

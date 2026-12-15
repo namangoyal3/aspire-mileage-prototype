@@ -85,14 +85,17 @@ function journeyInner() {
 const journeyGuide = () => `<aside class="guide">${journeyInner()}</aside>`;
 function setPersona(id) {
   if (U.rec) { clearInterval(U.rec.timer); U.rec = null; }
-  U.persona = id; U.drawer = null; U.sheet = null; U.sel.clear(); U.form = null; U.g = {}; U.jOpen = false;
+  U.persona = id; U.drawer = null; U.sheet = null; U.sel.clear(); U.form = null; U.g = {}; U.jOpen = false; U.menu = false; U.navOpen = false;
   const u = S.users[id]; U.s = u.role === 'employee' ? 'home' : { manager: 'm-queue', finance: 'f-review', admin: 'a-transfers' }[u.role]; U.p = {};
   render(true);
 }
 function protoBar() {
-  const n = JALL.filter(j => S.done[j[0]]).length;
-  return `<span class="brand">Aspire · Mileage claims</span><span class="tag">Prototype · demo data · ${BUILD}</span><div class="personas">${PERSONAS.map(([id, l]) => `<button class="pchip ${U.persona === id ? 'on' : ''}" data-a="persona" data-id="${id}">${esc(S.users[id].first)} <i>${l}</i></button>`).join('')}</div>
-    ${me().role !== 'employee' ? `<button class="pbtn" data-a="toggleJ">User journeys ${n}/${JALL.length}</button>` : ''}<a class="pbtn" href="prd.html">PRD</a><button class="pbtn" data-a="reset">Reset demo</button>`;
+  const n = JALL.filter(j => S.done[j[0]]).length, u = S.users[U.persona], role = (PERSONAS.find(p => p[0] === U.persona) || [0, ''])[1];
+  return `<span class="brand">Aspire · Mileage claims</span><span class="tag">Prototype · demo data · ${BUILD}</span>
+    <button class="pwho" data-a="toggleMenu" aria-expanded="${U.menu}" aria-controls="pnav"><span class="av" style="background:${u.color}">${initials(u.name)}</span><span class="pwho-t">${esc(u.first)}<i>${role}</i></span>${ic(I.down, 14)}</button>
+    <nav class="pnav ${U.menu ? 'open' : ''}" id="pnav"><div class="personas">${PERSONAS.map(([id, l]) => `<button class="pchip ${U.persona === id ? 'on' : ''}" data-a="persona" data-id="${id}">${esc(S.users[id].first)} <i>${l}</i></button>`).join('')}</div>
+    ${me().role !== 'employee' ? `<button class="pbtn" data-a="toggleJ">User journeys ${n}/${JALL.length}</button>` : ''}<a class="pbtn" href="prd.html">PRD</a><button class="pbtn" data-a="reset">Reset demo</button></nav>
+    <button class="pmenu" data-a="toggleMenu" aria-label="Menu" aria-expanded="${U.menu}" aria-controls="pnav">${ic(I.menu, 20)}</button>`;
 }
 function render(top) {
   const scr = document.getElementById('scr'), ct = document.querySelector('.db'), keep = !top && scr ? scr.scrollTop : 0, keepD = ct ? ct.scrollTop : 0, keepW = top ? 0 : window.scrollY;
@@ -110,9 +113,11 @@ function render(top) {
 Object.assign(A, {
   persona: d => setPersona(d.id),
   reset: () => { if (U.rec) clearInterval(U.rec.timer); localStorage.removeItem(KEY); seed(); setPersona(U.persona); toast('Demo data reset'); },
-  toggleJ: () => { U.jOpen = !U.jOpen; render(); },
+  toggleJ: () => { U.jOpen = !U.jOpen; U.menu = false; render(); },
+  toggleMenu: () => { U.menu = !U.menu; U.jOpen = false; U.glOpen = false; render(); },
+  toggleNav: () => { U.navOpen = !U.navOpen; render(); },
   journey: d => { const j = JALL.find(x => x[0] === d.k); j[4](); },
-  go: d => { U.drawer = null; if (d.s === 'planNew') U.g.plan = null; go(d.s, d.s === 'add' ? U.p : {}); },
+  go: d => { U.drawer = null; U.navOpen = false; U.menu = false; if (d.s === 'planNew') U.g.plan = null; go(d.s, d.s === 'add' ? U.p : {}); },
   gset: d => { U.g[d.k] = d.v; if (d.rr) render(); else render(); },
   fset: d => { U.form[d.k] = d.v; render(); },
   closeSheet: () => { U.sheet = null; render(); },
@@ -270,7 +275,11 @@ document.addEventListener('input', e => {
   if (d.gp) { const el = document.getElementById('planEst'); if (el) el.innerHTML = planEst(me(), U.g.plan); }
 });
 document.addEventListener('change', e => { const d = e.target.dataset; if ((d.pol || d.rule) && S) { log(null, me().id, d.pol ? `Claim window set to ${S.policy.windowMonths} months` : `Review rule amount changed to ${e.target.value}`); save(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (U.drawer) A.closeDrawer(); else if (U.sheet) A.closeSheet(); else if (U.jOpen) A.toggleJ(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (U.drawer) A.closeDrawer(); else if (U.sheet) A.closeSheet(); else if (U.jOpen) A.toggleJ(); else if (U.menu) A.toggleMenu(); else if (U.navOpen) A.toggleNav(); } });
+document.addEventListener('click', e => {
+  if (U.menu && !e.target.closest('#proto')) { U.menu = false; render(); }
+  else if (U.navOpen && !e.target.closest('.side') && !e.target.closest('[data-a="toggleNav"]')) { U.navOpen = false; render(); }
+});
 
 /* Boot */
 (function boot() {

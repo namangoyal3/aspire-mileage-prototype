@@ -18,12 +18,12 @@ function navFor(u) {
 function webShell(u) {
   const scr = (WEB[U.s] || WEB[{ manager: 'm-queue', finance: 'f-review', admin: 'a-transfers' }[u.role]])(u);
   const c = U.drawer && S.claims.find(x => x.id === U.drawer);
-  return `<div class="app"><aside class="side"><div class="logo"><img src="${LOGO}" alt="Aspire" onerror="this.outerHTML='<span class=wm>aspire</span>'"></div>
+  return `<div class="app"><aside class="side ${U.navOpen ? 'open' : ''}"><div class="logo"><img src="${LOGO}" alt="Aspire" onerror="this.outerHTML='<span class=wm>aspire</span>'"></div>
       <div class="ent"><span class="sq">B</span><div class="f1"><div class="b sm">${COMPANY}</div><div class="xs muted">US · UK entities</div></div></div><nav class="nav">${navFor(u)}</nav>
       <div style="margin-top:auto;padding:14px" class="xs muted">Mileage is a new claim type inside Claims. Greyed items are existing Aspire areas, out of scope here.</div></aside>
-    <main class="main"><div class="topbar"><div class="srch">${ic(I.search, 16)} Search claims, people</div><div class="f1"></div>${ic(I.bell)}<div class="row">${avatar(u)}<div><div class="sm b">${esc(u.name)}</div><div class="xs muted">${esc(u.title)}</div></div></div></div>
+    <main class="main"><div class="topbar"><button class="ib navbtn" data-a="toggleNav" aria-label="Menu">${ic(I.menu, 20)}</button><div class="srch">${ic(I.search, 16)} Search claims, people</div><div class="f1"></div>${ic(I.bell)}<div class="row">${avatar(u)}<div><div class="sm b">${esc(u.name)}</div><div class="xs muted">${esc(u.title)}</div></div></div></div>
       <div class="content">${scr}</div></main></div>
-    ${c ? claimDrawer(c, u) : ''}${U.jOpen ? `<div class="guide jpanel">${journeyInner()}</div>` : ''}`;
+    ${U.navOpen ? '<div class="scrim" data-a="toggleNav"></div>' : ''}${c ? claimDrawer(c, u) : ''}${U.jOpen ? `<div class="guide jpanel">${journeyInner()}</div>` : ''}`;
 }
 const ph = (t, p, right = '') => `<div class="ph"><div><h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</div><div class="row">${right}</div></div>`;
 const statTile = (l, v, sub = '') => `<div class="stat"><div class="sm muted">${l}</div><div class="v">${v}</div>${sub ? `<div class="xs muted">${sub}</div>` : ''}</div>`;
@@ -35,13 +35,13 @@ function distCell(c) {
 function claimTable(list, o = {}) {
   if (!list.length) return `<div class="empty">${o.empty || 'Nothing to show'}</div>`;
   const allSel = list.every(c => U.sel.has(c.id));
-  return `<table class="tbl"><thead><tr>${o.select ? `<th style="width:36px"><input type="checkbox" data-selall="${list.map(c => c.id).join(',')}" ${allSel ? 'checked' : ''}></th>` : ''}<th>Employee</th><th>Trip</th><th>Evidence</th><th>Distance</th><th class="tr">Amount</th><th>Risk</th><th>${o.stepCol ? 'Step' : 'Status'}</th></tr></thead><tbody>
+  return `<div class="tw"><table class="tbl"><thead><tr>${o.select ? `<th style="width:36px"><input type="checkbox" data-selall="${list.map(c => c.id).join(',')}" ${allSel ? 'checked' : ''}></th>` : ''}<th>Employee</th><th>Trip</th><th>Evidence</th><th>Distance</th><th class="tr">Amount</th><th>Risk</th><th>${o.stepCol ? 'Step' : 'Status'}</th></tr></thead><tbody>
   ${list.map(c => { const u = S.users[c.user], s = curStep(c); return `<tr class="click ${U.sel.has(c.id) ? 'sel' : ''}" data-a="openDrawer" data-id="${c.id}">
     ${o.select ? `<td data-stop="1"><input type="checkbox" data-sel="${c.id}" ${U.sel.has(c.id) ? 'checked' : ''}></td>` : ''}
     <td><div class="row">${avatar(u, 30)}<div><div class="b">${esc(u.name)}</div><div class="xs muted">${esc(u.title)}</div></div></div></td>
     <td><div class="b">${esc(routeTxt(c))}</div><div class="xs muted">${fdw(c.date)} · ${esc(c.purpose)}</div></td>
     <td>${tierPill(c.tier)}</td><td>${distCell(c)}</td><td class="tr b">${money(c.amount, c.cur)}</td><td>${riskPill(c.risk)}</td>
-    <td>${o.stepCol && s ? `<span class="sm">Step ${c.steps.indexOf(s) + 1} of ${c.steps.length}</span>${c.lateException ? '<div class="xs red">Late exception</div>' : ''}` : pill(c.status)}</td></tr>`; }).join('')}</tbody></table>`;
+    <td>${o.stepCol && s ? `<span class="sm">Step ${c.steps.indexOf(s) + 1} of ${c.steps.length}</span>${c.lateException ? '<div class="xs red">Late exception</div>' : ''}` : pill(c.status)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
 /* Claim detail drawer: evidence, risk reasons, context, review path, actions. */

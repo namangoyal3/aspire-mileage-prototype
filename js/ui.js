@@ -17,6 +17,7 @@ const I = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
   bell: '<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/>', swap: '<path d="M7 4l-4 4 4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
   up: '<path d="M18 15l-6-6-6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>', gps: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   msg: '<path d="M21 12a8 8 0 01-11.6 7.1L3 21l1.9-6.4A8 8 0 1121 12z"/>', trash: '<path d="M4 7h16M10 11v6M14 11v6M5 7l1 14h12l1-14M9 7V4h6v3"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
 };
 const pill = (s, cls) => `<span class="pill ${cls || STATUS_PILL[s] || 'grey'}">${esc(s)}</span>`;
@@ -56,7 +57,7 @@ function mountMaps() {
 
 /* UI state (not persisted) and action registry. */
 const A = {};
-const U = { persona: 'u1', s: 'home', p: {}, form: null, sheet: null, g: {}, drawer: null, sel: new Set(), jOpen: false, rec: null };
+const U = { persona: 'u1', s: 'home', p: {}, form: null, sheet: null, g: {}, drawer: null, sel: new Set(), jOpen: false, rec: null, menu: false, navOpen: false };
 const me = () => S.users[U.persona];
 function go(s, p = {}) { U.s = s; U.p = p; U.sheet = null; U.g.act = null; render(true); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* quota */ } }

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aspire · Mileage claims PRD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+.doc{max-width:920px;margin:0 auto;padding:26px 20px 90px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 44px 44px}
+.doc h1{font-size:29px;letter-spacing:-.02em;line-height:1.15}
+.doc .sub{font-size:15px;color:var(--muted);margin-top:8px}
+.doc h2{font-size:17px;margin:34px 0 10px;display:flex;gap:10px;align-items:baseline}
+.doc h2 .n{font-size:12px;font-weight:600;color:var(--green);letter-spacing:.04em}
+.doc h3{font-size:13.5px;margin:18px 0 6px}
+.doc p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.doc ul,.doc ol{margin:0 0 10px;padding-left:18px;font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.doc li{margin-bottom:4px}
+.doc li b{color:var(--ink)}
+.doc .lead{font-size:14.5px;color:var(--ink-2)}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0 4px}
+.meta>div{background:#fff;padding:10px 14px}
+.meta .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.meta .v{font-size:13px;font-weight:600;margin-top:3px}
+.doc .tbl{font-size:12.5px;margin:0}
+.tw{overflow-x:auto;margin:6px 0 12px;-webkit-overflow-scrolling:touch}
+.doc .tbl th{padding:8px 12px;font-size:11.5px}
+.doc .tbl td{padding:9px 12px;vertical-align:top;line-height:1.45}
+.doc .tbl tr.grp td{background:var(--grey-50);font-weight:600;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;padding:7px 12px}
+.doc .tbl td b{color:var(--ink)}
+.doc code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:var(--grey-50);padding:1px 5px;border-radius:5px}
+.doc .note{border-left:3px solid var(--green);background:var(--green-50);padding:10px 14px;border-radius:0 10px 10px 0;font-size:12.5px;color:#05603A;margin:10px 0 14px}
+.doc .note b{color:#05603A}
+.doc .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 12px}
+.doc .box{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.doc .box h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+.doc .box ul{margin:0;font-size:12.5px}
+.doc .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.flow{border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px}
+.flow .fh{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.flow .fh b{font-size:13.5px}
+.flow .who{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flow ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.5}
+#proto a.pbtn{text-decoration:none}
+@media (max-width:700px){.tw{margin-left:-4px;margin-right:-4px}.doc .tbl{min-width:520px}.paper{padding:22px 18px 30px}.meta{grid-template-columns:1fr 1fr}.doc .two{grid-template-columns:1fr}.doc h1{font-size:23px}}
+@media print{
+  @page{size:148mm 210mm;margin:10mm 9mm}
+  html,body{background:#fff}
+  #proto{display:none}
+  .doc{max-width:none;padding:0}
+  .paper{border:0;border-radius:0;padding:0}
+  .doc h1{font-size:20pt}
+  .doc .sub{font-size:9.5pt}
+  .doc h2{font-size:12.5pt;margin:11pt 0 4pt;break-after:avoid}
+  .doc h3{font-size:10pt;break-after:avoid}
+  .doc h2+p,.doc h3+p{break-after:avoid}
+  .doc p,.doc ul,.doc ol,.doc li{font-size:9pt;line-height:1.42}
+  .doc p{margin-bottom:6pt}
+  .doc .tbl{margin:0}
+  .tw{overflow:visible;margin:3pt 0 8pt}
+  .doc .lead{font-size:9.5pt}
+  .meta{grid-template-columns:1fr 1fr;margin:12pt 0 2pt}
+  .meta .k{font-size:6.5pt}.meta .v{font-size:8pt}
+  .doc .tbl{font-size:8pt}
+  .doc .tbl th{font-size:7.5pt;padding:4pt 6pt}
+  .doc .tbl td{padding:4pt 6pt}
+  .doc .tbl{overflow:visible;border-radius:0}
+  .doc .tbl tr,.doc .note{break-inside:avoid}
+  .doc .tbl tr.grp{break-after:avoid;break-inside:avoid}
+  .doc .tbl.keep{break-inside:avoid}
+  .doc .tbl thead{display:table-header-group}
+  .doc .two{display:block}
+  .doc .box{margin-bottom:6pt}
+  .flow{padding:6pt 8pt;margin-bottom:4pt}
+  .flow .fh b{font-size:9pt}.flow .who{font-size:7pt}
+  .flow ol{font-size:8pt}
+  .doc .note{font-size:8pt;padding:5pt 8pt}
+  .doc .box{padding:7pt 9pt}.doc .box h4{font-size:7pt}.doc .box ul{font-size:8pt}
+  .doc .foot{font-size:7.5pt;margin-top:14pt}
+  .doc code{font-size:7.5pt}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div id="proto">
+  <span class="brand">Aspire · Mileage claims</span>
+  <span class="tag">PRD · v1 draft · 15 Dec 2026</span>
+  <div class="personas"><span class="xs" style="color:#9FB3C8">Product requirements for the prototype</span></div>
+  <a class="pbtn" href="index.html">← Open the prototype</a>
+</div>
+
+<main class="doc">
+<div class="paper">
+
+<h1>Mileage claims, inside Aspire Claims</h1>
+<div class="sub">Measure the trip, apply the right rate, and spend a reviewer's attention only where the evidence is weak.</div>
+
+<div class="meta">
+  <div><div class="k">Owner</div><div class="v">Naman Goyal</div></div>
+  <div><div class="k">Status</div><div class="v">Draft for review</div></div>
+  <div><div class="k">Built as</div><div class="v">Clickable prototype, v14</div></div>
+  <div><div class="k">Countries</div><div class="v">US, UK</div></div>
+</div>
+
+<h2><span class="n">01</span> The problem</h2>
+<p class="lead">Mileage is the one claim type where the employee produces the evidence and the company pays without any.</p>
+<p>A salesperson drives to a client and works out the miles from memory afterwards. Finance has no route, no check against the rate that was in force that day, and no way to tell a padded claim from a real one. The only control that exists is to reject and ask, which slows down the honest employee and does nothing to the rest.</p>
+<p>So the work splits badly. The employee carries the admin: odometer photo, spreadsheet, rate lookup, chasing. Finance carries the risk: paying a number nobody can verify, then defending it at year end. The manager gets a queue of claims with no context, on top of their own job.</p>
+<p>Four leaks sit behind that, and a reviewer cannot see any of them today: a distance typed by hand, the ordinary drive to work claimed as business, the same trip claimed twice, and a personal trip marked as business.</p>
+<p>The product job is narrow. Measure the trip where it happens, apply the rate that was actually in force on the trip date, and route the claim to a person only when the evidence is weak. Everything else is Aspire Claims as it already works.</p>
+
+<h2><span class="n">02</span> Who has it</h2>
+<div class="tw"><table class="tbl">
+<thead><tr><th style="width:20%">Person</th><th style="width:26%">Context</th><th style="width:28%">Job to be done</th><th style="width:26%">What this gives them</th></tr></thead>
+<tbody>
+<tr><td><b>Maya</b><br><span class="xs muted">Account Executive, US</span></td><td>Company iPhone. Drives to clients.</td><td>Get the money back without doing admin, and without being treated like a suspect.</td><td>A trip that records itself, a rate she never looks up, and a payout date she can see.</td></tr>
+<tr><td><b>Tom</b><br><span class="xs muted">Customer Success Lead, UK</span></td><td>Personal phone. Higher mileage, different tax rules.</td><td>Same, plus the 10,000-mile rate change handled for him.</td><td>The tier is applied across the tax year, not per claim, and open claims are re-priced when it changes.</td></tr>
+<tr><td><b>Leo</b><br><span class="xs muted">New joiner, US</span></td><td>No payout account yet, no location permission yet.</td><td>Be able to claim in week one.</td><td>Five-step setup that ends with a working claim, and a map-only path if he declines location.</td></tr>
+<tr><td><b>Priya</b><br><span class="xs muted">Head of Sales, manager</span></td><td>Reviews on top of her own job.</td><td>Approve the routine in seconds and catch the odd one.</td><td>A queue sorted by risk, the reasons in plain words, and bulk approval that refuses to include a high-risk claim.</td></tr>
+<tr><td><b>Sam</b><br><span class="xs muted">Finance team</span></td><td>Pays and reconciles.</td><td>Not pay anything unverifiable, and be able to explain the total.</td><td>Second review on high-risk and large claims, one batch per currency, and a report with the evidence mix.</td></tr>
+<tr><td><b>Alex</b><br><span class="xs muted">Admin</span></td><td>Owns policy and the final transfer.</td><td>Set the rules once, change rates without a release, and give the last OK.</td><td>Rate schedule, risk weights, review rules in priority order, and transfer approval before money leaves.</td></tr>
+</tbody>
+</table></div>
+
+<h2><span class="n">03</span> Goals and metrics</h2>
+<p>These four targets are already on the mileage report screen in the prototype. Nothing has been measured yet, so they are where a pilot starts, not a baseline.</p>
+<div class="tw"><table class="tbl keep">
+<thead><tr><th style="width:24%">Metric</th><th style="width:52%">Definition</th><th style="width:24%">Target</th></tr></thead>
+<tbody>
+<tr><td><b>Submit to paid</b></td><td>Average days from claim submitted to money paid.</td><td>Under 3 days</td></tr>
+<tr><td><b>Evidence quality</b></td><td>Share of claims with GPS-verified or map-route evidence (tiers A and B) rather than a typed distance.</td><td>Over 60%</td></tr>
+<tr><td><b>Auto-approved share</b></td><td>Claims approved by rule with no human reviewer.</td><td>40% by month 3</td></tr>
+<tr><td><b>Rejected share</b></td><td>Claims rejected rather than corrected.</td><td>Under 8%</td></tr>
+</tbody>
+</table></div>
+<p>Guardrails I would track alongside them, so speed is not bought with trust: share of claims that need an info request, median reviewer time per claim, late-exception volume, and how often a rejection is disputed. A fall in reviewer time with a rise in rejections means the risk score is wrong, not that the process got faster.</p>
+
+<h2><span class="n">04</span> Scope</h2>
+<div class="two">
+  <div class="box"><h4>In v1 (all of it clickable in the prototype)</h4>
+    <ul>
+      <li>Record a trip by GPS, or build it from the map with stops and round trips</li>
+      <li>Manual distance entry, with a reason, for when neither is possible</li>
+      <li>Business or personal classification, suggested by the app and decided by the employee</li>
+      <li>Trip plans: approve a long drive before it happens</li>
+      <li>Commute deduction, date-effective rates, UK tier and re-pricing</li>
+      <li>Risk score, review rules in priority order, auto-approval with spot checks</li>
+      <li>Manager and Finance review, info requests, reject and resubmit</li>
+      <li>Payment batches, admin transfer approval, payout tracking</li>
+      <li>Mileage policy admin: rates, weights, claim window, GPS-only mode</li>
+      <li>Audit log and CSV export</li>
+    </ul>
+  </div>
+  <div class="box"><h4>Not in v1</h4>
+    <ul>
+      <li>Any other claim type, card spend, or bills. Mileage slots into Claims, it does not change them.</li>
+      <li>Fuel card reconciliation: a same-day fuel transaction is a flag for the reviewer, not a reconciliation.</li>
+      <li>Tax reporting. Where a UK rate paid is above the statutory one, the excess becomes taxable income. The prototype notes that and stops there.</li>
+      <li>Building the phone app. The prototype simulates the drive; the real build is a native recording service.</li>
+      <li>Multi-leg journeys abroad, per-diem, or mileage for passengers.</li>
+      <li>Any change to how Aspire's bank accounts or transfers work today.</li>
+    </ul>
+  </div>
+</div>
+
+<h2><span class="n">05</span> Flows end to end</h2>
+
+<div class="flow"><div class="fh"><b>F1 · Record, classify, submit</b><span class="who">employee</span></div>
+<ol>
+<li>Taps Start trip. Location runs only between Start and Stop, and the consent screen says so before the phone's own permission dialog appears.</li>
+<li>Drives. The phone records the route; a GPS gap is filled from the map route and labelled as filled.</li>
+<li>Stops. A trip card appears with a guess: business, personal, or not sure, with the clues behind it (client address, calendar meeting, weekday, history).</li>
+<li>Confirms with one tap. Personal deletes the trip; the company never sees it. Business needs a purpose, which tax rules require anyway.</li>
+<li>The estimate shows the money before submitting: distance, any commute deduction, rate, total, and who will review it.</li>
+<li>Submits. Low-risk GPS trips are approved by rule and go straight to payment; everything else gets a reviewer.</li>
+</ol></div>
+
+<div class="flow"><div class="fh"><b>F2 · Add a past trip from the map</b><span class="who">employee</span></div>
+<ol>
+<li>Add past trip. Recent routes appear as one-tap chips.</li>
+<li>Picks start, stops, end, round trip. The map route supplies the distance; if it has to be typed instead, a reason is mandatory and the claim carries the weakest evidence tier.</li>
+<li>Sees the same estimate and review path, plus a plain statement of who will see the route and what is not shared.</li>
+</ol></div>
+
+<div class="flow"><div class="fh"><b>F3 · Plan a trip first, claim it after</b><span class="who">employee → manager</span></div>
+<ol>
+<li>Employee requests a plan with date, route, round trip and purpose; sees the estimated amount at the rate for that date.</li>
+<li>Manager approves or rejects it. An approved plan is an estimate, not a payment.</li>
+<li>After the trip the employee claims the real distance, linked to the plan.</li>
+<li>The link only counts if the plan matches the trip: same date, same start and end, and within 15% of the estimate. A mismatch is flagged rather than trusted.</li>
+</ol></div>
+
+<div class="flow"><div class="fh"><b>F4 · Review, with the evidence in front of the reviewer</b><span class="who">manager → finance</span></div>
+<ol>
+<li>Claims land in the manager's queue sorted by risk, with a risk band and the reasons as sentences, not a black box score.</li>
+<li>The drawer shows the route on a map, claimed versus map distance, the commute deduction, calendar match, same-day card spend, trip plan, the app's own guess, and the person's last 90 days against colleagues.</li>
+<li>Approve, request info, or reject with a reason the employee sees. Approve on a two-step claim sends it to Finance.</li>
+<li>Bulk approve works on low and medium risk only; if the selection contains a high-risk claim the button is disabled and says why.</li>
+<li>Nobody can approve their own claim. If a submitter is also a reviewer on the path, their step is skipped and the next reviewer decides.</li>
+</ol></div>
+
+<div class="flow"><div class="fh"><b>F5 · Pay</b><span class="who">finance → admin</span></div>
+<ol>
+<li>Finance picks approved claims per currency and the account to pay from. Submitting a batch larger than the account balance is blocked before it starts.</li>
+<li>Nothing leaves the account. The batch waits for the admin's final approval, as every Aspire payment does.</li>
+<li>Admin approves and the money goes to each person's own bank account. A rejected batch returns the claims to Pending Payment.</li>
+<li>Employee sees the status move and an expected date, three business days after approval.</li>
+</ol></div>
+
+<div class="flow"><div class="fh"><b>F6 · The loops that keep it honest</b><span class="who">all</span></div>
+<ol>
+<li>Info request: the claim pauses as Needs info, the employee replies in the app, and it returns to the same reviewer.</li>
+<li>Rejection: the reason is shown on the claim, and Fix and resubmit opens the same claim with the reason at the top; the original is marked replaced, not deleted.</li>
+<li>Late claim: older than the claim window, it needs an exception with a written reason, and it always goes to manager then Finance.</li>
+<li>Edit and withdraw: allowed while the claim is still Pending Review and no reviewer has approved a step.</li>
+</ol></div>
+
+<h2><span class="n">06</span> User stories and acceptance criteria</h2>
+<div class="tw"><table class="tbl">
+<thead><tr><th style="width:7%">#</th><th style="width:33%">Story</th><th style="width:60%">Accepted when</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="3">Employee</td></tr>
+<tr><td>E1</td><td>As a new joiner I can set up and claim in one sitting.</td><td>Five steps: intro, payout account, vehicle and home, location consent, calendar. A claim can be submitted at the end. Declining location leaves the map route working.</td></tr>
+<tr><td>E2</td><td>As an employee I can record a trip and have the distance measured.</td><td>Start and Stop bracket the recording; distance and time tick up live. The trip appears as an unsubmitted card with a business or personal suggestion and the clues behind it.</td></tr>
+<tr><td>E3</td><td>As an employee I decide business or personal, and the company only ever sees business.</td><td>Personal deletes the trip. Business needs a purpose. Going against a personal suggestion is allowed, needs a reason, and adds risk points so a reviewer sees it.</td></tr>
+<tr><td>E4</td><td>As an employee I can submit several recorded trips at once.</td><td>Ready trips submit in one action; each still gets its own risk evaluation and review path.</td></tr>
+<tr><td>E5</td><td>As an employee I can claim a trip I did not record.</td><td>Map route with stops and round trip, frequent routes offered first. The distance comes from the route, not from the employee.</td></tr>
+<tr><td>E6</td><td>As an employee I can type a distance when there is no other way.</td><td>A reason from a fixed list is mandatory. The claim is tier C, shows the map route for comparison, and cannot be auto-approved.</td></tr>
+<tr><td>E7</td><td>As an employee I know what I will be paid before I submit.</td><td>The estimate shows distance, commute deduction, rate with its source and effective date, the total, and the name of who reviews next.</td></tr>
+<tr><td>E8</td><td>As a UK employee I am not penalised for how my claims are ordered.</td><td>The 10,000-mile tier is computed across the tax year in date order. Adding, rejecting or withdrawing an earlier claim re-prices the open ones; paid claims are never changed.</td></tr>
+<tr><td>E9</td><td>As an employee I can answer a question without losing my place.</td><td>The claim shows who asked, what they asked, and the reply returns it to the same reviewer.</td></tr>
+<tr><td>E10</td><td>As an employee I can fix a rejected claim.</td><td>The reason is shown, the form opens pre-filled, and resubmitting replaces the old claim and marks it withdrawn.</td></tr>
+<tr><td>E11</td><td>As an employee claiming something old I know the rule before I write it.</td><td>Outside the claim window the claim cannot submit without a ticked exception and a written reason.</td></tr>
+<tr><td>E12</td><td>As an employee I can see where my money is.</td><td>Every claim shows Submitted, each reviewer's decision, Payment, and the expected payout date.</td></tr>
+<tr class="grp"><td colspan="3">Manager</td></tr>
+<tr><td>M1</td><td>As a manager I see the riskiest claims first and understand why.</td><td>Queue sorted by risk. The drawer lists each reason with its points, in words, next to the map and the claimed-versus-route distance.</td></tr>
+<tr><td>M2</td><td>As a manager I can ask one question and get an answer in the same claim.</td><td>Request info sets the claim to Needs info, appears in Waiting on employee, and returns to me on reply.</td></tr>
+<tr><td>M3</td><td>As a manager I can clear routine claims quickly without clearing the risky ones by accident.</td><td>Bulk approve is disabled when the selection contains any high-risk claim, and the screen says high-risk claims must be reviewed one by one.</td></tr>
+<tr><td>M4</td><td>As a manager I approve long drives before they happen.</td><td>Pending plans show date, route, estimate and purpose. Approving makes the plan selectable on the employee's claim form.</td></tr>
+<tr class="grp"><td colspan="3">Finance</td></tr>
+<tr><td>F1</td><td>As Finance I give a second opinion on high-risk, large and late claims.</td><td>High risk, amounts at or above the large-claim threshold, and late exceptions all arrive at Finance after the manager.</td></tr>
+<tr><td>F2</td><td>As Finance I pay a batch without paying anyone twice.</td><td>Only Pending Payment claims can be selected, per currency, from a chosen account. A batch larger than the balance cannot be submitted.</td></tr>
+<tr><td>F3</td><td>As Finance I can see the evidence behind the totals.</td><td>Report shows submit-to-paid days, GPS share, auto-approved share, rejected share, per-person totals, and UK tax-year miles against the 10,000 line.</td></tr>
+<tr class="grp"><td colspan="3">Admin</td></tr>
+<tr><td>A1</td><td>As an admin I give the final OK before money moves.</td><td>Transfers show each person, their bank, the claim and the amount. Rejecting returns the claims to Pending Payment.</td></tr>
+<tr><td>A2</td><td>As an admin I can change a rate without a release.</td><td>A rate is scheduled with country, vehicle, effective date and value. It applies from that date, never retroactively; old claims keep the old rate.</td></tr>
+<tr><td>A3</td><td>As an admin I can set policy once.</td><td>Commute deduction, GPS-or-map-only, raw GPS deletion and claim window are switches. Changes apply to new claims and are logged.</td></tr>
+<tr><td>A4</td><td>As an admin I can see and reorder the review rules.</td><td>Rules run top to bottom and the first match wins. Each rule shows its conditions and outcome in IF/THEN form, can be switched off, and can be moved.</td></tr>
+</tbody>
+</table></div>
+
+<h2><span class="n">07</span> The money, precisely</h2>
+<p>Every claim resolves the same way, and the employee sees the working before submitting.</p>
+<ol>
+<li><b>Distance.</b> Recorded GPS, or the map route, or a typed number. A GPS gap is filled from the map route and labelled, and does not count against the employee.</li>
+<li><b>Commute deduction.</b> If the trip starts or ends at home, up to one home-to-office distance is removed, because that drive was happening anyway. Home and office are matched within 0.5 miles, so starting a block away does not dodge the rule. It is a company switch, not a tax rule, so it is the setting most likely to be argued about.</li>
+<li><b>Rate.</b> The rate in force on the trip date, from a dated table, so a mid-year change is never applied backwards. US uses one flat rate; the UK tier drops after 10,000 miles in the tax year that starts 6 April.</li>
+<li><b>Amount</b> = payable miles × rate, with the UK split shown as two lines when the tier is crossed.</li>
+<li><b>Re-pricing.</b> A UK claim's tier depends on earlier claims in the year, so any change to an earlier claim re-prices open claims in date order and logs the change.</li>
+</ol>
+<div class="note"><b>Rates in the prototype are demo values.</b> The table holds 72.5¢ and 76¢ a mile for the US, 45p and 55p a mile for the UK with 25p after 10,000 miles. Every row needs a real rate, and an owner for the day it changes, before launch.</div>
+
+<h3>Risk score</h3>
+<p>Signals add and subtract points; the total is clamped to 0 to 100. 0 to 24 is Low, 25 to 49 Medium, 50 and above High. Every signal reaches the reviewer as a sentence, never as a bare number. Weights are starting values from the prototype, to be tuned once real decisions exist.</p>
+<div class="tw"><table class="tbl keep">
+<thead><tr><th style="width:44%">Signal</th><th style="width:6%">Pts</th><th style="width:44%">Signal</th><th style="width:6%">Pts</th></tr></thead>
+<tbody>
+<tr><td>Distance typed by hand</td><td><b>+25</b></td><td>Claimed more than 15% above the map route</td><td><b>+20</b></td></tr>
+<tr><td>Starts or ends at home</td><td><b>+20</b></td><td>Weekend or out of hours, no calendar match</td><td><b>+15</b></td></tr>
+<tr><td>Possible duplicate of an existing claim</td><td><b>+40</b></td><td>Round-number typed distance over 20 miles</td><td><b>+5</b></td></tr>
+<tr><td>Fuel on the company card the same day</td><td><b>+10</b></td><td>Amount just under the auto-approval limit</td><td><b>+10</b></td></tr>
+<tr><td>Phone may be faking its location</td><td><b>+50</b></td><td>Outside the claim window</td><td><b>+15</b></td></tr>
+<tr><td>Marked business when it looked personal</td><td><b>+20</b></td><td>A colleague claimed the same trip that day</td><td><b>+30</b></td></tr>
+<tr><td>Impossible speed or a location jump</td><td><b>+50</b></td><td>Marked personal earlier, claimed later</td><td><b>+30</b></td></tr>
+<tr><td>Linked trip plan does not match the trip</td><td><b>+10</b></td><td>No trip plan</td><td><b>+10</b></td></tr>
+<tr><td>GPS recorded on a company device</td><td><b>&minus;20</b></td><td>Matches an approved trip plan</td><td><b>&minus;15</b></td></tr>
+<tr><td>Calendar match</td><td><b>&minus;10</b></td><td colspan="2" class="xs muted">A calendar meeting, an approved trip plan and a company phone all count in the employee's favour.</td></tr>
+</tbody>
+</table></div>
+
+<h3>Review rules</h3>
+<p>Rules run in priority order and the first match decides the path. The prototype ships with three, plus a fallback, and an admin can edit all of them.</p>
+<div class="tw"><table class="tbl keep">
+<thead><tr><th style="width:10%">Order</th><th style="width:44%">If</th><th style="width:46%">Then</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td>Risk band is High</td><td>Manager, then Finance</td></tr>
+<tr><td><b>2</b></td><td>GPS evidence, Low risk, amount up to $150</td><td>Approve automatically, with a 3% random spot check into Finance</td></tr>
+<tr><td><b>3</b></td><td>Amount of $300 or more</td><td>Manager, then Finance</td></tr>
+<tr><td><b>Default</b></td><td>Everything else</td><td>Manager</td></tr>
+</tbody>
+</table></div>
+<p>The auto-approval limit counts the whole day's claims, not one claim, so splitting a long drive into small claims sends it to a person. A claim is never approved automatically if it is late, typed by hand, or flagged for faked location.</p>
+
+<h2><span class="n">08</span> Edge cases and failure states</h2>
+<div class="tw"><table class="tbl">
+<thead><tr><th style="width:32%">Situation</th><th style="width:68%">What the product does</th></tr></thead>
+<tbody>
+<tr><td>GPS drops in a tunnel</td><td>The gap is filled from the map route and labelled on the claim as filled. Zero points, and the employee is told it does not count against them.</td></tr>
+<tr><td>Location permission denied</td><td>The map-route path still works. Recording is unavailable and the app says so rather than failing at submit.</td></tr>
+<tr><td>Faked location or impossible speed</td><td>GPS trust is withdrawn for that trip, the claim drops to the weakest tier, and it needs two reviewers.</td></tr>
+<tr><td>Map service unreachable</td><td>Distance falls back to a straight line with a 1.25 road factor, shown with an approximate marker, and the real route replaces it when it loads.</td></tr>
+<tr><td>Same trip claimed twice, or split into one-ways</td><td>Detected on same date plus a shared leg. Warned before sending, flagged to the reviewer, and never auto-approved.</td></tr>
+<tr><td>Two colleagues claim one car trip</td><td>Flagged as a possible shared car, with the other claim named, and never auto-approved. A reviewer decides; the policy for resolving it is still open.</td></tr>
+<tr><td>Personal trip claimed as business</td><td>Allowed with a written reason, marked so the manager sees the override and the app's original guess.</td></tr>
+<tr><td>No reviewer left on the path</td><td>Falls back to Finance, and never to the submitter. Nobody approves their own claim.</td></tr>
+<tr><td>Employee is also a reviewer</td><td>Their own step is skipped and the next reviewer decides.</td></tr>
+<tr><td>Payment batch larger than the account balance</td><td>Submit is blocked before anything is created, and the balance is shown next to the account.</td></tr>
+<tr><td>Admin rejects a transfer</td><td>Claims return to Pending Payment, the batch is marked rejected, and the employee is not told they were paid.</td></tr>
+<tr><td>Rate changes mid-year</td><td>Each claim uses the rate for its own date. Old claims are never re-priced by a new rate.</td></tr>
+<tr><td>Nothing left after the commute deduction</td><td>Submission is blocked with the reason, rather than creating a zero-value claim.</td></tr>
+</tbody>
+</table></div>
+
+<h2><span class="n">09</span> Rollout</h2>
+<p>A proposal, not a decision. The order is chosen so that the risk score is calibrated on real claims before it is allowed to approve anything by itself.</p>
+<div class="tw"><table class="tbl">
+<thead><tr><th style="width:16%">Phase</th><th style="width:44%">What runs</th><th style="width:40%">Gate to the next phase</th></tr></thead>
+<tbody>
+<tr><td><b>0 · Shadow</b></td><td>One team, one country (US, single flat rate). Recording, map route and manual entry all on. Every claim reviewed by a person. Risk scores logged and compared with what the reviewer decided.</td><td>Enough claims to see whether the score separates real problems from clean ones. Baselines for the four metrics get their first value here.</td></tr>
+<tr><td><b>1 · US pilot</b></td><td>The same team, with trip plans and bulk approval. Reviewers work from the queue and the risk reasons.</td><td>Reviewer time per claim down, rejected share under 8%, and no case where a reviewer disagrees with a High score often enough to distrust it.</td></tr>
+<tr><td><b>2 · UK</b></td><td>UK entity added: second currency, tier logic, tax-year re-pricing, GBP payment batch.</td><td>Re-pricing behaves on real mid-year changes, and Finance signs off the report totals against the ledger.</td></tr>
+<tr><td><b>3 · Auto-approval</b></td><td>Rule 2 switched on for GPS-verified, low-risk claims up to the limit, with the 3% spot check.</td><td>Spot-check audits come back clean over a full quarter. If they do not, the rule is switched off, not tuned down quietly.</td></tr>
+</tbody>
+</table></div>
+<p>Two things need an owner before phase 1: who updates the rate table when a rate changes, and who signs off a policy change such as turning off manual entry.</p>
+
+<h2><span class="n">10</span> What I would measure, and what is still open</h2>
+<ul>
+<li><b>Does measuring the trip change behaviour?</b> The evidence mix is the leading indicator. If GPS share does not move, the recording flow is too much friction and the rest of the design is built on a false assumption.</li>
+<li><b>Do reviewers use the reasons?</b> Compare decisions against the score. A queue sorted by risk that reviewers ignore is decoration.</li>
+<li><b>What does auto-approval cost?</b> Spot-check findings are the only real measure of whether 40% auto-approval is safe. Track them from the first day it is switched on.</li>
+<li><b>Open: how long is raw GPS kept?</b> The prototype deletes raw points after approval and keeps the route summary. That needs a privacy review, not a product decision alone.</li>
+<li><b>Open: the commute deduction.</b> It is the rule most likely to draw appeals, because it is a company choice rather than a tax rule.</li>
+<li><b>Open: passengers and pooled travel.</b> Both are out of scope here. Adding either changes the model, not the form.</li>
+</ul>
+
+<div class="foot">
+Prototype: <a href="index.html">index.html</a>, v14, commit 8af6528. All people, companies, balances and trips in it are fictional demo data. This document describes that build; anything marked as a proposal is not built. Written by Naman Goyal, 15 December 2026.
+</div>
+
+</div>
+</main>
+</body>
+</html>

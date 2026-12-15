@@ -92,7 +92,7 @@ function setPersona(id) {
 function protoBar() {
   const n = JALL.filter(j => S.done[j[0]]).length;
   return `<span class="brand">Aspire · Mileage claims</span><span class="tag">Prototype · demo data · ${BUILD}</span><div class="personas">${PERSONAS.map(([id, l]) => `<button class="pchip ${U.persona === id ? 'on' : ''}" data-a="persona" data-id="${id}">${esc(S.users[id].first)} <i>${l}</i></button>`).join('')}</div>
-    ${me().role !== 'employee' ? `<button class="pbtn" data-a="toggleJ">User journeys ${n}/${JALL.length}</button>` : ''}<button class="pbtn" data-a="reset">Reset demo</button>`;
+    ${me().role !== 'employee' ? `<button class="pbtn" data-a="toggleJ">User journeys ${n}/${JALL.length}</button>` : ''}<a class="pbtn" href="prd.html">PRD</a><button class="pbtn" data-a="reset">Reset demo</button>`;
 }
 function render(top) {
   const scr = document.getElementById('scr'), ct = document.querySelector('.db'), keep = !top && scr ? scr.scrollTop : 0, keepD = ct ? ct.scrollTop : 0, keepW = top ? 0 : window.scrollY;

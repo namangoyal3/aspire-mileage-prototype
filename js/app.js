@@ -277,6 +277,9 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { const d = e.target.dataset; if ((d.pol || d.rule) && S) { log(null, me().id, d.pol ? `Claim window set to ${S.policy.windowMonths} months` : `Review rule amount changed to ${e.target.value}`); save(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (U.drawer) A.closeDrawer(); else if (U.sheet) A.closeSheet(); else if (U.jOpen) A.toggleJ(); else if (U.menu) A.toggleMenu(); else if (U.navOpen) A.toggleNav(); } });
 document.addEventListener('click', e => {
+  // A handler above may have re-rendered the page, detaching the node that was clicked.
+  // Ignore those: the click was already handled, and a detached node has no ancestors to test.
+  if (!e.target.isConnected) return;
   if (U.menu && !e.target.closest('#proto')) { U.menu = false; render(); }
   else if (U.navOpen && !e.target.closest('.side') && !e.target.closest('[data-a="toggleNav"]')) { U.navOpen = false; render(); }
 });

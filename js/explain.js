@@ -19,8 +19,8 @@ const FRAUD = [
 ];
 function fraudHtml() {
   return `<p class="muted" style="margin:0 0 14px">No single check is enough, so they stack. Each one adds points. Low scores can be approved automatically, medium scores go to the manager, and high scores (50+) need the manager <b>and</b> Finance.</p>
-  <table class="tbl"><thead><tr><th>The trick</th><th>How the app notices</th><th>What happens</th><th class="tr">Points</th></tr></thead><tbody>
-  ${FRAUD.map(([a, b, c, p]) => `<tr><td class="b">${a}</td><td class="sm">${b}</td><td class="sm">${c}</td><td class="tr b ${p ? 'red' : 'muted'}">${p ? '+' + p : '–'}</td></tr>`).join('')}</tbody></table>
+  <div class="tw"><table class="tbl"><thead><tr><th>The trick</th><th>How the app notices</th><th>What happens</th><th class="tr">Points</th></tr></thead><tbody>
+  ${FRAUD.map(([a, b, c, p]) => `<tr><td class="b">${a}</td><td class="sm">${b}</td><td class="sm">${c}</td><td class="tr b ${p ? 'red' : 'muted'}">${p ? '+' + p : '–'}</td></tr>`).join('')}</tbody></table></div>
   <div class="ex-src"><b class="sm">What it can't do</b><div class="sm muted" style="margin-top:4px">It can't prove why someone drove somewhere. A real client visit made for personal reasons looks normal. The aim is to make cheating easy to notice and not worth the effort, while honest trips stay quick.</div></div>`;
 }
 function explainHtml() {

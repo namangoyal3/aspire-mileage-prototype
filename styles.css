@@ -173,3 +173,87 @@ h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
 .ios-alert{width:270px;background:rgba(242,242,247,.97);border-radius:14px;overflow:hidden;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25);animation:up .18s ease-out}
 .ios-body{padding:18px 16px 14px;font-size:14px}.ios-map{margin:12px auto 0;width:100%;height:70px;border-radius:8px;background:linear-gradient(135deg,#D9E7F5,#EEF3F8);display:flex;align-items:center;justify-content:center;color:#0A84FF}
 .ios-btn{display:block;width:100%;padding:11px;border-top:1px solid rgba(60,60,67,.2);color:#0A84FF;font-size:16px}.ios-btn.b{font-weight:600}.ios-btn:hover{background:rgba(0,0,0,.04)}
+
+/* ===== top bar: compact row + menu (desktop keeps the wide bar) ===== */
+.pwho,.pmenu{display:none}
+.pnav{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.navbtn{display:none}
+
+/* ===== phones and small tablets ===== */
+@media (max-width:900px){
+  /* --- top bar --- */
+  #proto{flex-wrap:nowrap;gap:8px;padding:7px 10px 7px 14px;align-items:center;min-height:54px}
+  #proto .brand{font-size:13px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #proto .tag,#proto>.personas{display:none}
+  .pwho{display:flex;align-items:center;gap:6px;background:#13283D;border:1px solid #2A4560;border-radius:99px;padding:4px 8px 4px 4px;color:#E4E9EE;flex:none}
+  .pwho .av{width:22px;height:22px;font-size:9px}
+  .pwho-t{display:flex;flex-direction:column;line-height:1.1;text-align:left;font-size:12px;font-weight:600}
+  .pwho-t i{font-style:normal;font-size:9.5px;font-weight:500;color:#9FB3C8}
+  .pmenu{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:1px solid #2A4560;color:#E4E9EE;flex:none}
+  .pmenu:hover,.pwho:hover{background:#13283D}
+  .pnav{display:none}
+  .pnav.open{display:flex;flex-direction:column;align-items:stretch;gap:8px;position:absolute;left:0;right:0;top:100%;background:#0B1B2B;padding:10px 12px 14px;border-top:1px solid #1F3A55;box-shadow:0 16px 30px rgba(0,0,0,.45);max-height:calc(100dvh - 54px);overflow:auto;z-index:60}
+  .pnav.open .personas{display:flex;flex-direction:column;gap:6px;flex:none}
+  .pnav.open .pchip{width:100%;justify-content:flex-start;padding:10px 12px;font-size:13px}
+  .pnav.open .pbtn{width:100%;padding:11px 12px;text-align:center;border-radius:12px;font-size:13.5px}
+
+  /* --- employee: drop the desktop phone frame, let the app fill the screen --- */
+  .stage{flex-direction:column;align-items:stretch;gap:0;padding:0;min-height:0}
+  .phone{width:100%;max-width:480px;margin:0 auto;height:auto;min-height:calc(100dvh - 54px);border:0;border-radius:0;box-shadow:none;display:block;overflow:visible}
+  .sbar{display:none}
+  .screen{overflow:visible;display:block}
+  .sheet-bg{position:fixed;inset:0;z-index:120}
+  .mh{top:54px}
+  .tabbar{position:sticky;bottom:0;z-index:6;padding-bottom:10px;box-shadow:0 -1px 0 var(--line)}
+  .guide{width:auto;position:static;max-height:none;margin:12px 12px 24px;padding:14px;border-radius:14px}
+
+  /* --- manager / finance / admin: sidebar becomes a drawer --- */
+  .app{display:block;min-height:calc(100dvh - 54px)}
+  .side{position:fixed;left:0;top:0;bottom:0;width:280px;height:100dvh;transform:translateX(-100%);transition:transform .2s ease-out;z-index:95;box-shadow:20px 0 50px rgba(16,24,40,.25);top:0}
+  .side.open{transform:none}
+  .topbar{top:54px;height:54px;padding:0 14px;gap:10px}
+  .topbar .srch{display:none}
+  .topbar .navbtn{display:inline-flex}
+  .content{padding:16px 14px 70px}
+  .ph{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:14px}
+  .ph h1{font-size:20px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .split,.ctx{grid-template-columns:1fr}
+  .content .row,.db .row,.df .row,.drawer .row{flex-wrap:wrap}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .tabs{overflow-x:auto;gap:16px}
+  .tabs button{white-space:nowrap}
+  .tw .tbl{min-width:640px}
+  .tw{background:linear-gradient(to right,#fff 40%,rgba(255,255,255,0)) left/28px 100% no-repeat local,linear-gradient(to right,rgba(16,24,40,.10),rgba(16,24,40,0)) right/14px 100% no-repeat scroll,linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right/28px 100% no-repeat local,linear-gradient(to left,rgba(16,24,40,.10),rgba(16,24,40,0)) left/14px 100% no-repeat scroll}
+  .tbl{font-size:13px}
+  .bulk{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .bulk .btn{flex:1}
+  .drawer{width:100%}
+  .db{padding:16px}
+  .dh{padding:14px 16px}
+  .df{padding:12px 16px}
+  .df .btn{flex:1}
+  .ex-modal{padding:20px 16px;max-height:94dvh;border-radius:18px}
+  .ex-clues{grid-template-columns:1fr 1fr}
+  .ex-outs{grid-template-columns:1fr}
+  .ex-modal h2{font-size:19px}
+  .tour{left:8px;right:8px;width:auto;bottom:8px;padding:14px;border-radius:16px}
+  .tour h3{font-size:16px}
+  .jpanel{left:8px;right:8px;width:auto!important;top:60px;max-height:calc(100dvh - 80px);padding:14px}
+  .rule .rb{grid-template-columns:1fr;gap:8px}
+  .rule .rb>.kw{justify-self:start}
+  #toast{max-width:calc(100vw - 24px);bottom:16px}
+  .tour-intro{padding:20px;border-radius:20px}
+  .tour-intro h2{font-size:20px}
+  .cast{grid-template-columns:1fr 1fr;padding:12px}
+}
+
+/* --- narrow phones --- */
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .ph h1{font-size:19px}
+  .content{padding:14px 12px 70px}
+  .mgrid{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+}

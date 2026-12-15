@@ -252,10 +252,19 @@ Object.assign(A, {
 
 /* ===== Event wiring ===== */
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-a]'); if (!a || a.disabled) return;
+  /* Dismiss the persona menu and the nav drawer from the target as it is right now.
+     An action below can re-render the bar, which detaches the target, and a detached
+     node no longer answers closest('#proto'), so this has to be decided up front. */
+  const a = e.target.closest('[data-a]');
+  const act = a && !a.disabled ? a.dataset.a : null;
+  const inProto = !!e.target.closest('#proto'), inSide = !!e.target.closest('.side');
+  let shut = false;
+  if (U.menu && !inProto && act !== 'toggleMenu') { U.menu = false; shut = true; }
+  if (U.navOpen && !inSide && act !== 'toggleNav') { U.navOpen = false; shut = true; }
+  if (!a || a.disabled) { if (shut) render(); return; }
   const stop = e.target.closest('[data-stop]'); if (stop && a.contains(stop) && a !== stop) return; // clicks inside a sheet/checkbox cell don't trigger the parent
   if (a.tagName === 'A') e.preventDefault();
-  const f = A[a.dataset.a]; if (f) f(a.dataset, a, e);
+  const f = A[a.dataset.a]; if (f) f(a.dataset, a, e); else if (shut) render();
 });
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset, val = t.type === 'checkbox' ? t.checked : t.value;
@@ -276,13 +285,6 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { const d = e.target.dataset; if ((d.pol || d.rule) && S) { log(null, me().id, d.pol ? `Claim window set to ${S.policy.windowMonths} months` : `Review rule amount changed to ${e.target.value}`); save(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (U.drawer) A.closeDrawer(); else if (U.sheet) A.closeSheet(); else if (U.jOpen) A.toggleJ(); else if (U.menu) A.toggleMenu(); else if (U.navOpen) A.toggleNav(); } });
-document.addEventListener('click', e => {
-  // A handler above may have re-rendered the page, detaching the node that was clicked.
-  // Ignore those: the click was already handled, and a detached node has no ancestors to test.
-  if (!e.target.isConnected) return;
-  if (U.menu && !e.target.closest('#proto')) { U.menu = false; render(); }
-  else if (U.navOpen && !e.target.closest('.side') && !e.target.closest('[data-a="toggleNav"]')) { U.navOpen = false; render(); }
-});
 
 /* Boot */
 (function boot() {
